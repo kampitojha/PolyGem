@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="" />
-</div>
+# PolyGem
 
-# Run and deploy your AI Studio app
+Three small tools in one React app: an AI SVG generator, a falling-block game, and a live dashboard demo. Inside the app it is called PolyGen.
 
-This contains everything you need to run your app locally.
+![The Block 3D game in progress](docs/screenshot.png)
 
-View your app in AI Studio: https://ai.studio/apps/drive/1ptFirrAGQpi6-LZjvn0ZgpSkmo7s2u0J
+- **SVG Studio:** describe an image, and Gemini 2.5 Flash writes the SVG for it. You can preview it and download the file.
+- **Block 3D:** a falling-block puzzle built with React state and `requestAnimationFrame`, with no game library. Play with the arrow keys or the on-screen buttons.
+- **Analytics:** a dashboard with Recharts that updates every second. The numbers are random sample data.
 
-## Run Locally
+## Run it
 
-**Prerequisites:**  Node.js
+You need Node.js. A [Gemini API key](https://aistudio.google.com/apikey) is needed only for SVG Studio.
 
+```sh
+git clone https://github.com/kampitojha/PolyGem.git
+cd PolyGem
+npm install
+echo "GEMINI_API_KEY=your-key" > .env.local
+npm run dev
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Then open http://localhost:3000.
+
+The key is built into the browser code, so use this locally and don't deploy it publicly with your own key.
+
+## Built with
+
+React 19, TypeScript, Vite, Tailwind CSS (from its CDN), Recharts and the Google Gen AI SDK.
