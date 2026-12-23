@@ -16,13 +16,13 @@ You need Node.js. A [Gemini API key](https://aistudio.google.com/apikey) is need
 git clone https://github.com/kampitojha/PolyGem.git
 cd PolyGem
 npm install
-echo "GEMINI_API_KEY=your-key" > .env.local
-npm run dev
+echo "GEMINI_API_KEY=your-key" > .env.local   # put your real key here
+npm run dev -- --host localhost
 ```
 
 Then open http://localhost:3000.
 
-The key is built into the browser code, so use this locally and don't deploy it publicly with your own key.
+The key is built into the browser code, so don't deploy this publicly with your own key. Without `--host localhost`, the dev server is also open to other devices on your network.
 
 ## Built with
 
